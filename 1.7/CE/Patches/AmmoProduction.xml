@@ -34,12 +34,7 @@
 					<li>CE_AutoEnableCrafting_DMS_TableAmmoPrinter</li>
 				</value>
 			</li>
-			<!--<li Class="PatchOperationAttributeSet">
-				<xpath>Defs/ThingDef[defName="Shell_AntigrainWarhead"]/tradeTags</xpath>
-				<attribute>Inherit</attribute>
-				<value>false</value>
-			</li>-->
-			
+
 			<li Class="PatchOperationConditional">
 				<xpath>Defs/CombatExtended.AmmoInjectorOptions[defName="ammoInjectorOptions"]/benchesByTag/CE_AutoEnableCrafting</xpath>
 				<nomatch Class="PatchOperationAdd">
@@ -56,5 +51,24 @@
 				</value>
 			</li>
 		</operations>
+	</Operation>
+
+	<!--
+		反物質彈（81mm 迫擊砲與 155mm 榴彈砲）在 CE 裡刻意不能製作，沒有 Make 配方；但上面把印表機的製作標籤加到 HeavyAmmoBase，
+		它們會繼承到，CE 的彈藥注入器就報「found no recipe named Make...」。
+		這裡把它們的 tradeTags 換成「繼承到的內容去掉印表機標籤」：不能只設 Inherit="False"，那會一併丟掉 CE 自己的
+		CE_AmmoInjector（關閉彈藥系統時清除）與 CE_HeavyAmmo（商人標籤）。獨立成一個操作並設 Always：CE 改名時不影響上面的序列。
+		Antigrain shells have no crafting recipe in CE; keep the tags they inherit from CE but drop the ammo-printer crafting tag.
+	-->
+	<Operation Class="PatchOperationReplace">
+		<success>Always</success>
+		<xpath>Defs/ThingDef[defName="Shell_AntigrainWarhead" or defName="Ammo_155mmHowitzerShell_Anti"]/tradeTags</xpath>
+		<value>
+			<tradeTags Inherit="False">
+				<li>CE_AmmoInjector</li>
+				<li>CE_HeavyAmmo</li>
+				<li>CE_AutoEnableTrade_Sellable</li>
+			</tradeTags>
+		</value>
 	</Operation>
 </Patch>
