@@ -148,6 +148,12 @@
   <DMS_SubstationCabinet.label>substation cabinet</DMS_SubstationCabinet.label>
   <!-- EN: A ruggedised metal cabinet that taps an underground power conduit and distributes electricity to surface equipment. The high-voltage internals make shut-down hazardous - only an operator with solid technical knowledge (Intellectual 8+) can safely cut power; anyone less experienced risks a serious electrical burn. An EMP strike will temporarily disable the cabinet without ongoing danger. -->
   <DMS_SubstationCabinet.description>A ruggedised metal cabinet that taps an underground power conduit and distributes electricity to surface equipment. The high-voltage internals make shut-down hazardous - only an operator with solid technical knowledge (Intellectual 8+) can safely cut power; anyone less experienced risks a serious electrical burn. An EMP strike will temporarily disable the cabinet without ongoing danger. Once shut down it cannot be restarted, and the nearest facility security device loses power along with it.</DMS_SubstationCabinet.description>
+  <DMS_SubstationCabinet.comps.CompHackable.notHackedInspectString>Hack to shut down</DMS_SubstationCabinet.comps.CompHackable.notHackedInspectString>
+  <DMS_SubstationCabinet.comps.CompHackable.hackedInspectString>Offline (shut down)</DMS_SubstationCabinet.comps.CompHackable.hackedInspectString>
+  <DMS_SubstationCabinet.comps.CompHackable.hackedMessage>{HACKER_labelShort} shut down {SUBJECT_label}.</DMS_SubstationCabinet.comps.CompHackable.hackedMessage>
+  <DMS_SubstationCabinet_Wall.comps.CompHackable.notHackedInspectString>Hack to shut down</DMS_SubstationCabinet_Wall.comps.CompHackable.notHackedInspectString>
+  <DMS_SubstationCabinet_Wall.comps.CompHackable.hackedInspectString>Offline (shut down)</DMS_SubstationCabinet_Wall.comps.CompHackable.hackedInspectString>
+  <DMS_SubstationCabinet_Wall.comps.CompHackable.hackedMessage>{HACKER_labelShort} shut down {SUBJECT_label}.</DMS_SubstationCabinet_Wall.comps.CompHackable.hackedMessage>
 
   <!-- EN: wall substation panel -->
   <DMS_SubstationCabinet_Wall.label>wall substation panel</DMS_SubstationCabinet_Wall.label>
@@ -273,4 +279,5 @@
   <!-- EN: An unmarked composite record module with no ports and no seams. ... -->
   <DMS_DataCache_Occulted.description>An unmarked composite record module with no ports and no seams. A colonist can decrypt it to reveal an occulted-class occultech research project and make some progress on it.</DMS_DataCache_Occulted.description>
 
+  <DMS_ThermalBreacher.comps.CompUsable.useLabel>Arm device</DMS_ThermalBreacher.comps.CompUsable.useLabel>
 </LanguageData>

@@ -64,9 +64,11 @@
       <li Class="CompProperties_Hackable">
         <defence>2000</defence>
         <intellectualSkillPrerequisite>8</intellectualSkillPrerequisite>
-        <notHackedInspectString>FFF_Substation_HackPrompt</notHackedInspectString>
-        <hackedInspectString>FFF_Substation_HackedLabel</hackedInspectString>
-        <hackedMessage>FFF_Substation_HackedMsg</hackedMessage>
+        <!-- CompHackable 直接顯示這三個欄位的文字，不會當成 key 翻譯；譯文放在 DefInjected。
+             CompHackable shows these three fields as-is (they are not translation keys); translations live in DefInjected. -->
+        <notHackedInspectString>Hack to shut down</notHackedInspectString>
+        <hackedInspectString>Offline (shut down)</hackedInspectString>
+        <hackedMessage>{HACKER_labelShort} shut down {SUBJECT_label}.</hackedMessage>
       </li>
       <!-- EMP stunnable – EMP hits temporarily cut power output -->
       <li Class="CompProperties_Stunnable">

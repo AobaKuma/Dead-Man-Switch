@@ -159,7 +159,7 @@
       <!-- Colonist must walk up and interact to arm the device -->
       <li Class="RimWorld.CompProperties_Usable">
         <useJob>UseItem</useJob>
-        <useLabel>FFF_ArmThermiteDevice</useLabel>
+        <useLabel>Arm device</useLabel>
         <useDuration>120</useDuration>
       </li>
       <li Class="RimWorld.CompProperties_UseEffect">
