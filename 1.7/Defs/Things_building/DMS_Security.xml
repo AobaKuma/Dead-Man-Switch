@@ -485,6 +485,25 @@
     </comps>
   </ThingDef>
 
+  <!-- 守門人末端攔截曳光彈：朝天空直射的視覺彈（CompTerminalCIWS 以 ProjectileHitFlags.None 發射，不造成傷害）。
+       攔截能力本身由 Patches/Patch_GateKeeper_TerminalCIWS.xml 在 BVR 系統存在時才加上。 -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>DMS_Bullet_GateKeeper_CIWS</defName>
+    <label>APT tracer</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.3</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>27</damageAmountBase>
+      <armorPenetrationBase>0.41</armorPenetrationBase>
+      <stoppingPower>4</stoppingPower>
+      <speed>150</speed>
+    </projectile>
+  </ThingDef>
+
   <!--MK44 大毒蛇2 海軍型炮塔-->
   <ThingDef ParentName="DMS_BaseCannonBuilding">
     <defName>DMS_Turret_MK44_Navy</defName>

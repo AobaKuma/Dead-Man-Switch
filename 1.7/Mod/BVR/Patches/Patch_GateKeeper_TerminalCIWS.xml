@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 守門人（GAU-8 方陣融合體）加入 BVR 系統的末端攔截能力（FFF CompTerminalCIWS）。
+       本資料夾只在提供 BVR 防空的模組（DMSE / Fortification - Ballistic）啟用時載入（LoadFolders.xml）：
+       CompProperties_TerminalCIWS 會自動打開 FFF 的「飛彈與防空」功能（FFF_Feature_Missiles.autoEnableIfDefUses），
+       不能讓 DMS 本體單獨啟用時就把整套功能開起來。
+       彈藥沿用強化砲管耐久（CompRefuelable）：每發扣 1，一輪 18 發與對地掃射相同。
+       CE 下砲管耐久被移除，CompTerminalCIWS 改扣 CE 彈匣（CombatCompat）。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="DMS_Turret_GateKeeper"]/comps</xpath>
+    <value>
+      <li Class="Fortified.CompProperties_TerminalCIWS">
+        <projectile>DMS_Bullet_GateKeeper_CIWS</projectile>
+        <terminalWindowTicks>1800</terminalWindowTicks>
+        <cooldownTicks>60</cooldownTicks>
+        <ticksBetweenShots>2</ticksBetweenShots>
+        <shotsPerBurst>18</shotsPerBurst>
+        <interceptChance>0.45</interceptChance>
+        <debrisChance>0.3</debrisChance>
+        <aimLeadCells>5</aimLeadCells>
+        <aimSweepCells>5</aimSweepCells>
+        <aimHeightFar>1</aimHeightFar>
+        <aimHeightNear>0.45</aimHeightNear>
+        <fuelPerShot>1</fuelPerShot>
+      </li>
+    </value>
+  </Operation>
+</Patch>

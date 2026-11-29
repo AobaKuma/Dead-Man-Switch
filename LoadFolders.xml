@@ -16,6 +16,8 @@
 		<li IfModActive="dimonsever000.factionlanguages,dimonsever000.factionlanguages_steam">1.7/Mod/RimLanguage</li>
 		<li IfModActive="xmb.ancienturbanruins.mo,xmb.ancienturbanruins.mo_steam">1.7/Mod/AUR</li>
 		<li IfModActive="Aoba.DeadManSwitch.AncientCorps,Aoba.DeadManSwitch.AncientCorps_steam">1.7/Mod/DMSAC</li>
+		<!-- BVR 防空（FFF 飛彈功能）：守門人末端攔截，只在有 BVR 的模組啟用時加上 -->
+		<li IfModActive="Aoba.DeadManSwitch.Expedition,Aoba.DeadManSwitch.Expedition_steam,Aoba.Fortification.Ballistic,Aoba.Fortification.Ballistic_steam">1.7/Mod/BVR</li>
 
 		<li IfModActive="issaczhuang.pla.armory,issaczhuang.pla.armory_steam">1.7/Mod/PLAA</li>
 		<li IfModActive="samael.pca,samael.pca_steam">1.7/Mod/PCA</li>
