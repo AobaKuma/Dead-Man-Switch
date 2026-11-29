@@ -124,7 +124,7 @@ namespace DMS
 
         public override string CompInspectStringExtra()
         {
-            if (Props.rationDef == null)
+            if (Props.rationDef == null || parent.Faction?.IsPlayer != true)
             {
                 return null;
             }
@@ -188,8 +188,11 @@ namespace DMS
             Thing ration = FindRation(pawn);
             if (ration == null)
             {
-                Messages.Message("DMS.LoadRationNoneAvailable".Translate(Props.rationDef.label), pawn,
+                if (pawn.Faction?.IsPlayer == true)
+                {
+                    Messages.Message("DMS.LoadRationNoneAvailable".Translate(Props.rationDef.label), pawn,
                     MessageTypeDefOf.RejectInput, historical: false);
+                }  
                 return;
             }
 
@@ -357,9 +360,12 @@ namespace DMS
                 effecter.Cleanup();
             }
 
-            Messages.Message(
+            if(pawn.Faction?.IsPlayer == true)
+            {
+                Messages.Message(
                 "DMS.RationRecoveryDone".Translate(pawn.LabelShortCap.Named("PAWN"), healed.Named("COUNT")),
                 pawn, MessageTypeDefOf.PositiveEvent, historical: false);
+            }
         }
     }
 }
