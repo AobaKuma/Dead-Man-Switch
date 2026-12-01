@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	AMO（人工生物）與 XM132 蛙人的 CE 補丁。
+
+	DMS_ArtificialOrganismBase 用 <comps Inherit="False"> 與 <inspectorTabs Inherit="False">
+	切斷了 BaseAutomatroidRace 的繼承，所以 Automatroid_Base.xml 加給機兵的
+	CompAmmoGiver / CompProperties_MechAmmo 與 CE 物品欄分頁都不會傳到 AMO 身上，
+	這裡要對 AMO 基底再補一次。
+	蛙人自己的 tools 會跟繼承來的 CE 頭槌合併成 vanilla Tool / ToolCE 混合清單，
+	必須整個換掉；護甲數值也得換成 CE 單位。
+-->
+<Patch>
+
+	<Operation Class="PatchOperationSequence">
+		<operations>
+
+			<!-- ====== AMO 基底：補回被 Inherit="False" 擋掉的 CE 元件 ====== -->
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/ThingDef[@Name="DMS_ArtificialOrganismBase"]/inspectorTabs/li[.="ITab_Pawn_Gear"]</xpath>
+				<value>
+					<li>CombatExtended.ITab_Inventory</li>
+				</value>
+			</li>
+
+			<li Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[@Name="DMS_ArtificialOrganismBase"]/comps</xpath>
+				<value>
+					<li>
+						<compClass>CombatExtended.CompAmmoGiver</compClass>
+					</li>
+					<li Class="CombatExtended.CompProperties_MechAmmo">
+						<gizmoIconSetMagCount>UI/Buttons/SetMagCount</gizmoIconSetMagCount>
+						<gizmoIconTakeAmmoNow>UI/Buttons/TakeAmmoNow</gizmoIconTakeAmmoNow>
+					</li>
+				</value>
+			</li>
+
+			<!-- ====== 蛙人：生成時的彈匣數 ====== -->
+			<li Class="PatchOperationAddModExtension">
+				<xpath>Defs/PawnKindDef[defName="DMS_Mech_Frogman"]</xpath>
+				<value>
+					<li Class="CombatExtended.LoadoutPropertiesExtension">
+						<primaryMagazineCount>
+							<min>4</min>
+							<max>6</max>
+						</primaryMagazineCount>
+					</li>
+				</value>
+			</li>
+
+			<!-- ====== 蛙人：近戰（Inherit="False" 避免混入基底的 vanilla/CE 頭槌） ====== -->
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/ThingDef[defName="DMS_Mech_Frogman"]/tools</xpath>
+				<value>
+					<tools Inherit="False">
+						<li Class="CombatExtended.ToolCE">
+							<label>left fist</label>
+							<capacities>
+								<li>Blunt</li>
+							</capacities>
+							<power>4</power>
+							<surpriseAttack>
+								<extraMeleeDamages>
+									<li>
+										<def>Stun</def>
+										<amount>7</amount>
+									</li>
+								</extraMeleeDamages>
+							</surpriseAttack>
+							<cooldownTime>1.2</cooldownTime>
+							<linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+							<armorPenetrationBlunt>1.25</armorPenetrationBlunt>
+							<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+						</li>
+						<li Class="CombatExtended.ToolCE">
+							<label>right fist</label>
+							<capacities>
+								<li>Blunt</li>
+							</capacities>
+							<power>4</power>
+							<surpriseAttack>
+								<extraMeleeDamages>
+									<li>
+										<def>Stun</def>
+										<amount>7</amount>
+									</li>
+								</extraMeleeDamages>
+							</surpriseAttack>
+							<cooldownTime>1.2</cooldownTime>
+							<linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+							<armorPenetrationBlunt>1.25</armorPenetrationBlunt>
+							<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+						</li>
+						<li Class="CombatExtended.ToolCE">
+							<label>head</label>
+							<capacities>
+								<li>Blunt</li>
+							</capacities>
+							<power>3</power>
+							<cooldownTime>1.85</cooldownTime>
+							<linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+							<chanceFactor>0.2</chanceFactor>
+							<armorPenetrationBlunt>0.625</armorPenetrationBlunt>
+						</li>
+					</tools>
+				</value>
+			</li>
+
+			<!-- ====== 蛙人：CE 數值 ====== -->
+			<li Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="DMS_Mech_Frogman"]/statBases</xpath>
+				<value>
+					<CarryWeight>50</CarryWeight>
+					<CarryBulk>35</CarryBulk>
+					<AimingAccuracy>1.2</AimingAccuracy>
+					<ShootingAccuracyPawn>1.6</ShootingAccuracyPawn>
+					<MeleeDodgeChance>0.25</MeleeDodgeChance>
+					<MeleeCritChance>0.2</MeleeCritChance>
+					<MeleeParryChance>0.15</MeleeParryChance>
+					<NightVisionEfficiency>0.6</NightVisionEfficiency>
+				</value>
+			</li>
+
+			<!-- 密封複合塑纖外皮：比淑女型更硬，但仍是有機體，不帶 ArmorDurability。 -->
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/ThingDef[defName="DMS_Mech_Frogman"]/statBases/ArmorRating_Blunt</xpath>
+				<value>
+					<ArmorRating_Blunt>11</ArmorRating_Blunt>
+				</value>
+			</li>
+
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/ThingDef[defName="DMS_Mech_Frogman"]/statBases/ArmorRating_Sharp</xpath>
+				<value>
+					<ArmorRating_Sharp>8</ArmorRating_Sharp>
+				</value>
+			</li>
+
+			<li Class="PatchOperationAddModExtension">
+				<xpath>Defs/ThingDef[defName="DMS_Mech_Frogman"]</xpath>
+				<value>
+					<li Class="CombatExtended.RacePropertiesExtensionCE">
+						<bodyShape>Humanoid</bodyShape>
+						<vertScale>1.1</vertScale>
+					</li>
+					<li Class="CombatExtended.PartialArmorExt">
+						<stats>
+							<li>
+								<useStatic>false</useStatic>
+								<ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+								<parts>
+									<li>Eye</li>
+								</parts>
+							</li>
+							<li>
+								<useStatic>false</useStatic>
+								<ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+								<parts>
+									<li>Eye</li>
+								</parts>
+							</li>
+							<li>
+								<useStatic>false</useStatic>
+								<ArmorRating_Blunt>0.5</ArmorRating_Blunt>
+								<parts>
+									<li>Ear</li>
+									<li>Nose</li>
+								</parts>
+							</li>
+							<li>
+								<useStatic>false</useStatic>
+								<ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+								<parts>
+									<li>Ear</li>
+									<li>Nose</li>
+								</parts>
+							</li>
+							<li>
+								<useStatic>false</useStatic>
+								<ArmorRating_Blunt>0.5</ArmorRating_Blunt>
+								<parts>
+									<li>DMS_SynthicHand</li>
+									<li>Finger</li>
+								</parts>
+							</li>
+							<li>
+								<useStatic>false</useStatic>
+								<ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+								<parts>
+									<li>DMS_SynthicHand</li>
+									<li>Finger</li>
+								</parts>
+							</li>
+						</stats>
+					</li>
+				</value>
+			</li>
+
+			<!-- ====== DMS_Frogman 軀體：外露部位納入天然護甲覆蓋 ====== -->
+			<li Class="PatchOperationAdd">
+				<xpath>Defs/BodyDef[defName="DMS_Frogman"]/corePart/groups
+					| Defs/BodyDef[defName="DMS_Frogman"]/corePart/parts/li[def="Neck"]/groups
+					| Defs/BodyDef[defName="DMS_Frogman"]//li[def="Head"]/groups
+					| Defs/BodyDef[defName="DMS_Frogman"]//li[def="Eye"]/groups
+					| Defs/BodyDef[defName="DMS_Frogman"]//li[def="Ear"]/groups
+					| Defs/BodyDef[defName="DMS_Frogman"]//li[def="Nose"]/groups
+					| Defs/BodyDef[defName="DMS_Frogman"]//li[def="Jaw"]/groups
+					| Defs/BodyDef[defName="DMS_Frogman"]/corePart/parts/li[def="MechanicalShoulder"]/groups
+					| Defs/BodyDef[defName="DMS_Frogman"]//li[def="DMS_SynthicArm"]/groups
+					| Defs/BodyDef[defName="DMS_Frogman"]//li[def="DMS_SynthicHand"]/groups
+					| Defs/BodyDef[defName="DMS_Frogman"]//li[def="Finger"]/groups
+					| Defs/BodyDef[defName="DMS_Frogman"]/corePart/parts/li[def="Waist"]/groups
+					| Defs/BodyDef[defName="DMS_Frogman"]/corePart/parts/li[def="DMS_SynthicLeg"]/groups
+					| Defs/BodyDef[defName="DMS_Frogman"]//li[def="DMS_SynthicFoot"]/groups</xpath>
+				<value>
+					<li>CoveredByNaturalArmor</li>
+				</value>
+			</li>
+
+		</operations>
+	</Operation>
+</Patch>
