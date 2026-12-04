@@ -630,10 +630,10 @@
       <pocketMapSize>120</pocketMapSize>
     </portal>
     <comps Inherit="False">
-      <!-- 比儲存庫電梯（39000）少一半：檔案庫真正的難關在下面。
-           Half the vault lift's 39000: the real obstacle is below. -->
+      <!-- 約為儲存庫電梯（7500，顯示 125）的一半，顯示 65：檔案庫真正的難關在下面。
+           About half the vault lift's 7500 (shows 125); shows 65: the real obstacle is below. -->
       <li Class="CompProperties_Hackable">
-        <defence>20000</defence>
+        <defence>3900</defence>
         <effectHacking>HackingTerminal</effectHacking>
         <lockoutDurationHoursRange>6~18</lockoutDurationHoursRange>
         <showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>

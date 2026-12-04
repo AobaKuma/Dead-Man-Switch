@@ -347,9 +347,10 @@
       <pocketMapSize>300</pocketMapSize>
     </portal>
     <comps Inherit="False">
-      <!-- 比儲存庫電梯（39000）難五成。Half again the vault lift's 39000. -->
+      <!-- 約比儲存庫電梯（7500，顯示 125）難五成，顯示 190。
+           About half again the vault lift's 7500 (shows 125); shows 190. -->
       <li Class="CompProperties_Hackable">
-        <defence>60000</defence>
+        <defence>11400</defence>
         <effectHacking>HackingTerminal</effectHacking>
         <lockoutDurationHoursRange>8~24</lockoutDurationHoursRange>
         <showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>

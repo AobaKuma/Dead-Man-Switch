@@ -64,10 +64,10 @@
       <pocketMapSize>130</pocketMapSize>
     </portal>
     <comps>
-      <!-- 數值比照原版 AncientHatch，讓破解時間與玩家既有經驗一致。
-           Same hack budget as vanilla AncientHatch so pacing matches player expectations. -->
+      <!-- 7500 在介面上顯示為 125（ToStringWorkAmount 除以 60）。
+           7500 shows as 125 in the UI (ToStringWorkAmount divides by 60). -->
       <li Class="CompProperties_Hackable">
-        <defence>39000</defence>
+        <defence>7500</defence>
         <effectHacking>HackingTerminal</effectHacking>
         <lockoutDurationHoursRange>6~18</lockoutDurationHoursRange>
         <showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>
