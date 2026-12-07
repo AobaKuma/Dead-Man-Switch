@@ -389,7 +389,7 @@
         <basePowerConsumption>100</basePowerConsumption>
         <shortCircuitInRain>false</shortCircuitInRain>
       </li>
-      <li Class="DMS.CompProperties_AlertEffector_CallBattleGroup">
+      <li Class="Fortified.CompProperties_AlertEffector_RaidWave">
         <listenSignal>FFF_AlertScanner_Triggered</listenSignal>
         <triggerChance>0.5</triggerChance>
         <minAlertLevel>0.5</minAlertLevel> 
@@ -399,6 +399,7 @@
              Ignores RaidWave's two-day global cooldown; the call still stamps it, so player beacons go on cooldown. -->
         <respectCooldown>false</respectCooldown>
         <callSound>FlickSwitch</callSound>
+        <messageKey>DMS_BattleGroupCall_Triggered</messageKey>
       </li>
     </comps>
   </ThingDef>
@@ -438,14 +439,18 @@
         <basePowerConsumption>100</basePowerConsumption>
         <shortCircuitInRain>false</shortCircuitInRain>
       </li>
-      <li Class="DMS.CompProperties_AlertEffector_MortarStrike">
+      <li Class="Fortified.CompProperties_AlertEffector_AirSupport">
         <listenSignal>FFF_AlertScanner_Triggered</listenSignal>
         <triggerChance>0.6</triggerChance>
         <minAlertLevel>0.8</minAlertLevel> 
         <oneShot>false</oneShot>
         <airSupportDef>DMS_AirSupport_FacilityMortar</airSupportDef>
         <targetSearchRadius>30</targetSearchRadius>
+        <!-- 建築沒有派系時（站點裡的呼叫器）當作 DMS 遺留部隊的，跟其他警報效果器一致。
+             An unowned caller (on a site) counts as DMS_Legacy's, like the other alert effectors. -->
+        <fallbackFactionDef>DMS_Legacy</fallbackFactionDef>
         <callSound>FlickSwitch</callSound>
+        <messageKey>DMS_MortarStrike_Triggered</messageKey>
       </li>
     </comps>
   </ThingDef>
