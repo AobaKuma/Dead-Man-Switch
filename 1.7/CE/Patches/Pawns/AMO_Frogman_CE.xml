@@ -3,7 +3,8 @@
 	AMO（人工生物）與 XM132 蛙人的 CE 補丁。
 
 	DMS_ArtificialOrganismBase 用 <comps Inherit="False"> 與 <inspectorTabs Inherit="False">
-	切斷了 BaseAutomatroidRace 的繼承，所以 Automatroid_Base.xml 加給機兵的
+	切斷了 BaseAutomatroidRace 的繼承，所以 CE 加在 BasePawn / BaseMechanoid 上的
+	CompInventory、CompTacticalManager、CompPawnGizmo，以及 Automatroid_Base.xml 加給機兵的
 	CompAmmoGiver / CompProperties_MechAmmo 與 CE 物品欄分頁都不會傳到 AMO 身上，
 	這裡要對 AMO 基底再補一次。
 	蛙人自己的 tools 會跟繼承來的 CE 頭槌合併成 vanilla Tool / ToolCE 混合清單，
@@ -25,6 +26,13 @@
 			<li Class="PatchOperationAdd">
 				<xpath>Defs/ThingDef[@Name="DMS_ArtificialOrganismBase"]/comps</xpath>
 				<value>
+					<!-- BasePawn（CE Races_Animal_Base）：沒有 CompInventory，CompAmmoUser 找不到身上的彈藥，永遠無法換彈 -->
+					<li Class="CombatExtended.CompProperties_Inventory" />
+					<li Class="CombatExtended.CompProperties_TacticalManager" />
+					<!-- BaseMechanoid（CE Races_Mechanoid）：把武器的彈匣狀態／換彈 gizmo 轉到 pawn 身上 -->
+					<li>
+						<compClass>CombatExtended.CompPawnGizmo</compClass>
+					</li>
 					<li>
 						<compClass>CombatExtended.CompAmmoGiver</compClass>
 					</li>

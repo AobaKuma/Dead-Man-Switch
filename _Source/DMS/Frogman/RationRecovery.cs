@@ -185,23 +185,20 @@ namespace DMS
 
         private void TryStartLoadJob(Pawn pawn)
         {
-            Thing ration = FindRation(pawn);
-            if (ration == null)
+            Job job = MakeLoadJob(pawn);
+            if (job == null)
             {
                 if (pawn.Faction?.IsPlayer == true)
                 {
                     Messages.Message("DMS.LoadRationNoneAvailable".Translate(Props.rationDef.label), pawn,
                     MessageTypeDefOf.RejectInput, historical: false);
-                }  
+                }
                 return;
             }
-
-            Job job = JobMaker.MakeJob(DMS_FrogmanDefOf.DMS_LoadRation, ration);
-            job.count = Mathf.Min(RationsNeeded, ration.stackCount);
             pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
         }
 
-        public Thing FindRation(Pawn pawn)
+        public Thing FindRation(Pawn pawn, bool respectAllowedArea = false)
         {
             if (pawn?.Map == null || Props.rationDef == null)
             {
@@ -213,7 +210,60 @@ namespace DMS
                 PathEndMode.ClosestTouch,
                 TraverseParms.For(pawn),
                 9999f,
-                (Thing t) => !t.IsForbidden(pawn) && pawn.CanReserve(t));
+                (Thing t) => !t.IsForbidden(pawn) && pawn.CanReserve(t)
+                    && (!respectAllowedArea || t.Position.InAllowedArea(pawn)));
+        }
+
+        /// <summary>建立一份把口糧搬進艙內的工作；找不到口糧時回傳 null。</summary>
+        public Job MakeLoadJob(Pawn pawn, bool respectAllowedArea = false)
+        {
+            if (IsFull)
+            {
+                return null;
+            }
+            Thing ration = FindRation(pawn, respectAllowedArea);
+            if (ration == null)
+            {
+                return null;
+            }
+            Job job = JobMaker.MakeJob(DMS_FrogmanDefOf.DMS_LoadRation, ration);
+            job.count = Mathf.Min(RationsNeeded, ration.stackCount);
+            return job;
+        }
+    }
+
+    /// <summary>
+    /// 玩家機兵閒置時自己去補滿口糧艙。
+    /// 艙內存量低於 refillAtOrBelow 才出動，避免每吃一份就橫跨地圖跑一趟。
+    /// </summary>
+    public class JobGiver_RestockRations : ThinkNode_JobGiver
+    {
+        /// <summary>存量 ≤ 此值時才補貨；負值代表「未滿就補」。</summary>
+        public int refillAtOrBelow = -1;
+
+        public override ThinkNode DeepCopy(bool resolve = true)
+        {
+            JobGiver_RestockRations copy = (JobGiver_RestockRations)base.DeepCopy(resolve);
+            copy.refillAtOrBelow = refillAtOrBelow;
+            return copy;
+        }
+
+        protected override Job TryGiveJob(Pawn pawn)
+        {
+            if (pawn.Drafted || pawn.Faction?.IsPlayer != true)
+            {
+                return null;
+            }
+            CompRationMagazine magazine = pawn.TryGetComp<CompRationMagazine>();
+            if (magazine == null || magazine.IsFull)
+            {
+                return null;
+            }
+            if (refillAtOrBelow >= 0 && magazine.LoadedRations > refillAtOrBelow)
+            {
+                return null;
+            }
+            return magazine.MakeLoadJob(pawn, respectAllowedArea: true);
         }
     }
 
