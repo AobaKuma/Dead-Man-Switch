@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef Abstract="True" Name="DMS_UsableByAMO" ParentName="ResourceBase">
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <selectable>true</selectable>
+    <recipeMaker>
+      <researchPrerequisite>DMS_Occultech_Frogman</researchPrerequisite>
+      <recipeUsers>
+        <li>DMS_TableArtifuscle</li>
+      </recipeUsers>
+      <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+      <workSkill>Intellectual</workSkill>
+      <effectWorking>Cook</effectWorking>
+      <soundWorking>Recipe_CookMeal</soundWorking>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="DMS_UsableByAMO">
+    <defName>DMS_AMORegenInjector</defName>
+    <label>AMO regeneration injector</label>
+    <description>A highly concentrated agent designed to grow AMOs cells. It lets the body regrow missing parts to their original state within a day.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>Things/Resource/AMORegenInjector</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases>
+      <Mass>0.1</Mass>
+      <MarketValue>2000</MarketValue>
+      <WorkToMake>150</WorkToMake>
+    </statBases>
+    <costList>
+      <ComponentStamped>1</ComponentStamped>
+      <Neutroamine>20</Neutroamine>
+      <Artifuscle>5</Artifuscle>
+    </costList>
+    <comps>
+      <li Class="Fortified.CompProperties_UsableForAMO">
+        <addHediff>DMS_AMORegenInjection</addHediff>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>DMS_AMORegenInjection</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>regeneration</label>
+    <description>Rapid regeneration injection is rebuilding missing body parts.</description>
+    <defaultLabelColor>(0.6, 1, 0.6)</defaultLabelColor>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="DMS.HediffCompProperties_RegrowMissingParts"/>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="DMS_UsableByAMO">
+    <defName>DMS_AMOResurrectionCharge</defName>
+    <label>AMO resurrection charge</label>
+    <description>Electric device designed to kick-start dead AMO bodies. This process require time for preparation and pluse emitters which will burn-out after use.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>Things/Resource/AMOResurrectionCharge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>0.1</Mass>
+      <MarketValue>2000</MarketValue>
+      <WorkToMake>3000</WorkToMake>
+    </statBases>
+    <costList>
+      <PulsarEmitterUnit>1</PulsarEmitterUnit>
+      <ComponentStamped>4</ComponentStamped>
+      <Plasfiber>30</Plasfiber>
+    </costList>
+    <comps>
+      <li Class="Fortified.CompProperties_UsableForAMO">
+        <canUseOnDead>true</canUseOnDead>
+        <resurrectChance>1</resurrectChance>
+        <useDuration>900</useDuration>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

@@ -11,12 +11,6 @@ namespace DMS
     /// </summary>
     public class ModExtension_SecondaryGestation : DefModExtension
     {
-        /// <summary>二次發育完成後換成的東西（休眠艙）。</summary>
-        public ThingDef resultDef;
-
-        /// <summary>發育所需 tick。預設 300000＝5 天。</summary>
-        public int gestationTicks = 300000;
-
         /// <summary>繪製尺寸倍率隨進度從 min 長到 max（會再乘上 graphicData.drawSize.x）。</summary>
         public FloatRange visualSizeRange = new FloatRange(0.3f, 1f);
 
@@ -61,28 +55,26 @@ namespace DMS
         /// <summary>Printer_Plane 的頂點色暫存。四個頂點的 alpha 就是 CutoutPlant 的搖曳權重。</summary>
         private static readonly Color32[] WorkingColors = new Color32[4];
 
-        /// <summary>絕對完成時點。存絕對值，這樣讀檔與時間加速都不會失準。</summary>
-        private int finishTick = -1;
+        public int gestationTicks;
+
+        public int gestationTicksLeft;
+
+        public PawnKindDef productKind;
 
         /// <summary>上次印進網格時的尺寸階數，用來判斷何時該重刷。</summary>
         private int lastDrawnGrowthStep = -1;
 
         private ModExtension_SecondaryGestation Ext => def.GetModExtension<ModExtension_SecondaryGestation>();
 
-        private int TotalTicks => Ext?.gestationTicks ?? 300000;
-
-        public int TicksRemaining => Mathf.Max(0, finishTick - Find.TickManager.TicksGame);
-
         public float ProgressPct
         {
             get
             {
-                int total = TotalTicks;
-                if (total <= 0)
+                if (gestationTicks <= 0)
                 {
                     return 1f;
                 }
-                return Mathf.Clamp01(1f - (float)TicksRemaining / total);
+                return Mathf.Clamp01(1f - (float)gestationTicksLeft / gestationTicks);
             }
         }
 
@@ -110,12 +102,6 @@ namespace DMS
         public override void SpawnSetup(Map map, bool respawningAfterLoad)
         {
             base.SpawnSetup(map, respawningAfterLoad);
-
-            if (!respawningAfterLoad && finishTick < 0)
-            {
-                finishTick = Find.TickManager.TicksGame + TotalTicks;
-            }
-
             // 沒有派系的建築無法被指派「卸除」，玩家就搬不走它。
             if (Faction == null && (Ext?.claimByPlayerOnSpawn ?? true) && Faction.OfPlayer != null)
             {
@@ -128,15 +114,22 @@ namespace DMS
         public override void ExposeData()
         {
             base.ExposeData();
-            Scribe_Values.Look(ref finishTick, "DMS_secondaryGestationFinishTick", -1);
+            Scribe_Values.Look(ref gestationTicksLeft, "DMS_secondaryGestationTicksLeft", -1);
+            Scribe_Values.Look(ref gestationTicks, "DMS_secondaryGestationTicks", -1);
+            Scribe_Defs.Look(ref productKind, "DMS_secondaryGestationProductKind");
         }
 
         protected override void Tick()
         {
             base.Tick();
-            if (!Spawned || finishTick < 0)
+            if (!Spawned)
             {
                 return;
+            }
+            gestationTicksLeft--;
+            if (gestationTicksLeft < 0)
+            {
+                FinishGestation();
             }
             if (!this.IsHashIntervalTick(250))
             {
@@ -150,21 +143,16 @@ namespace DMS
                 lastDrawnGrowthStep = step;
                 DirtyMapMesh(Map);
             }
-
-            if (Find.TickManager.TicksGame >= finishTick)
-            {
-                FinishGestation();
-            }
         }
 
         private void FinishGestation()
         {
             ModExtension_SecondaryGestation ext = Ext;
-            if (ext?.resultDef == null)
+            if (productKind == null)
             {
                 Log.ErrorOnce($"[DMS] {def.defName} 缺少 ModExtension_SecondaryGestation.resultDef，二次發育無法完成。",
                     def.shortHash ^ 0x5EC0);
-                finishTick = -1;
+                Destroy();
                 return;
             }
 
@@ -175,13 +163,17 @@ namespace DMS
             // Vanish：完成是轉化而不是破壞，不該掉 killedLeavings。
             Destroy(DestroyMode.Vanish);
 
-            Thing result = GenSpawn.Spawn(ThingMaker.MakeThing(ext.resultDef), pos, map, rot, WipeMode.Vanish);
+            Pawn result = PawnGenerator.GeneratePawn(new PawnGenerationRequest(productKind, Faction, forceGenerateNewPawn: true, developmentalStages: DevelopmentalStage.Newborn));
+            result.apparel.DestroyAll();
+            result.inventory.DestroyAll();
+            result.equipment.DestroyAllEquipment();
+            GenSpawn.Spawn(result, pos, map, rot, WipeMode.Vanish);
 
             if (!ext.completedLetterLabel.NullOrEmpty() && !ext.completedLetterText.NullOrEmpty())
             {
                 Find.LetterStack.ReceiveLetter(
-                    ext.completedLetterLabel.Formatted(result.Named("ITEM")),
-                    ext.completedLetterText.Formatted(result.Named("ITEM")),
+                    ext.completedLetterLabel.Formatted(result.Named("PAWN")),
+                    ext.completedLetterText.Formatted(result.Named("PAWN")),
                     LetterDefOf.PositiveEvent,
                     new LookTargets(result));
             }
@@ -245,14 +237,14 @@ namespace DMS
         public override string GetInspectString()
         {
             string text = base.GetInspectString();
-            if (finishTick >= 0)
+            if (gestationTicksLeft >= 0)
             {
                 if (!text.NullOrEmpty())
                 {
                     text += "\n";
                 }
                 text += "DMS.SecondaryGestationProgress".Translate(ProgressPct.ToStringPercent());
-                text += "\n" + "DMS.SecondaryGestationRemaining".Translate(TicksRemaining.ToStringTicksToPeriod());
+                text += "\n" + "DMS.SecondaryGestationRemaining".Translate(gestationTicksLeft.ToStringTicksToPeriod());
             }
             return text;
         }
@@ -265,7 +257,7 @@ namespace DMS
         {
             base.DrawExtraSelectionOverlays();
 
-            if (finishTick < 0)
+            if (gestationTicksLeft <= 0)
             {
                 return;
             }
@@ -293,14 +285,14 @@ namespace DMS
                 yield return new Command_Action
                 {
                     defaultLabel = "DEV: Finish gestation",
-                    action = delegate { finishTick = Find.TickManager.TicksGame; }
+                    action = delegate { gestationTicksLeft = 0; }
                 };
                 yield return new Command_Action
                 {
                     defaultLabel = "DEV: Advance 1 day",
                     action = delegate
                     {
-                        finishTick = Mathf.Max(Find.TickManager.TicksGame, finishTick - 60000);
+                        gestationTicksLeft -= 60000;
                         if (Spawned)
                         {
                             lastDrawnGrowthStep = CurrentGrowthStep;
