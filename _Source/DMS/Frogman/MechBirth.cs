@@ -15,6 +15,10 @@ namespace DMS
     /// </summary>
     public class MechBirthExtension : DefModExtension, Fortified.IHiddenGeneSource
     {
+        public PawnKindDef pawnProductKind;
+
+        public int secondaryGestationTicks = 300000;
+
         /// <summary>孕育成功時落成的建築。蛙人指向二次發育體，而非直接指向休眠艙。</summary>
         public ThingDef productDef;
 
@@ -123,7 +127,12 @@ namespace DMS
                 Log.Warning("[DMS] 機兵胚胎孕育完成，但 " + birtherThing.ToStringSafe() +
                             " 不在任何地圖上，無法落成二次發育體。");
             }
-
+            if(product is Building_SecondaryGestation bsg)
+            {
+                bsg.gestationTicks = ext.secondaryGestationTicks;
+                bsg.gestationTicksLeft = ext.secondaryGestationTicks;
+                bsg.productKind = ext.pawnProductKind;
+            }
             RecordBirthEvents(ext, failed, birtherPawn);
 
             if (!preventLetter)
