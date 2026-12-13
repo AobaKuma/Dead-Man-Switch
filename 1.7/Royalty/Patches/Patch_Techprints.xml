@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    Techprints only exist with Royalty: without it, the game sets techprintCount to 0 and then
+    reports a config error for any project that still has heldByFactionCategoryTags. These
+    fields are added here, in a folder that only loads with Royalty, instead of in
+    Defs/Research/ResearchProject.xml.
+  -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="DMS_Legion"]</xpath>
+    <value>
+      <techprintCount>2</techprintCount>
+      <heldByFactionCategoryTags>
+        <li>DMS</li>
+      </heldByFactionCategoryTags>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="DMS_Artifuscle"]</xpath>
+    <value>
+      <techprintCount>2</techprintCount>
+      <heldByFactionCategoryTags>
+        <li>DMS</li>
+      </heldByFactionCategoryTags>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="DMS_HumanoidEngineering"]</xpath>
+    <value>
+      <techprintCount>2</techprintCount>
+      <heldByFactionCategoryTags>
+        <li>DMS</li>
+      </heldByFactionCategoryTags>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="DMS_Ronin"]</xpath>
+    <value>
+      <techprintCount>2</techprintCount>
+      <heldByFactionCategoryTags>
+        <li>DMS</li>
+      </heldByFactionCategoryTags>
+    </value>
+  </Operation>
+</Patch>

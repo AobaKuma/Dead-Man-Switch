@@ -191,10 +191,6 @@
     </prerequisites>
     <researchViewX>2.00</researchViewX>
     <researchViewY>4.50</researchViewY>
-    <techprintCount>2</techprintCount>
-    <heldByFactionCategoryTags>
-      <li>DMS</li>
-    </heldByFactionCategoryTags>
     <generalRules>
       <rulesStrings>
         <li>subject->metallic tide</li>
@@ -309,10 +305,6 @@
         <li>subject_gerund->investigating hidden truth the Colonial Fleet tried hard to conceal behind this technology</li>
       </rulesStrings>
     </generalRules>
-    <techprintCount>2</techprintCount>
-    <heldByFactionCategoryTags>
-      <li>DMS</li>
-    </heldByFactionCategoryTags>
   </ResearchProjectDef>
 
   <ResearchProjectDef ParentName="DMS_BaseTech">
@@ -527,10 +519,6 @@
     </prerequisites>
     <researchViewX>7.00</researchViewX>
     <researchViewY>3.80</researchViewY>
-    <techprintCount>2</techprintCount>
-    <heldByFactionCategoryTags>
-      <li>DMS</li>
-    </heldByFactionCategoryTags>
   </ResearchProjectDef>
 
   <!--特化機兵 -->
@@ -546,10 +534,6 @@
     </prerequisites>
     <researchViewX>8.00</researchViewX>
     <researchViewY>3.80</researchViewY>
-    <techprintCount>2</techprintCount>
-    <heldByFactionCategoryTags>
-      <li>DMS</li>
-    </heldByFactionCategoryTags>
 
   </ResearchProjectDef>
 
