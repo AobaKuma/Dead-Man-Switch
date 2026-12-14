@@ -328,6 +328,11 @@
           <canTargetMechs>false</canTargetMechs>
           <onlyTargetControlledPawns>true</onlyTargetControlledPawns>
         </targetingParameters>
+        <graphicData>
+          <graphicClass>Graphic_Single</graphicClass>
+          <texPath>Things/Building/DMS_LogisticContainer_Open</texPath>
+          <drawSize>(2.5,2.5)</drawSize>
+        </graphicData>
       </li>
     </comps>
   </ThingDef>

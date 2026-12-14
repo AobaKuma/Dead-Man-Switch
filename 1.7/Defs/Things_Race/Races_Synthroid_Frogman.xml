@@ -95,6 +95,23 @@
         <consumeBelowLevel>0.3</consumeBelowLevel>
         <energyPerRation>0.5</energyPerRation>
         <rationsPerConsume>1</rationsPerConsume>
+        <whitelistedFloatMenuProviders>
+          <li>Fortified.FloatMenuOptionProvider_Ingest_AMO</li>
+          <li>FloatMenuOptionProvider_FromThing</li>
+          <li>FloatMenuOptionProvider_OpenThing</li>
+          <li>FloatMenuOptionProvider_Reload</li>
+          <li>FloatMenuOptionProvider_RescuePawn</li>
+          <li>FloatMenuOptionProvider_Strip</li>
+          <li>FloatMenuOptionProvider_WorkGivers</li>
+          <li>FloatMenuOptionProvider_CarryingPawn</li>
+          <li>FloatMenuOptionProvider_CarryMechToCharger</li>
+          <li>FloatMenuOptionProvider_CarryPawn</li>
+          <li>FloatMenuOptionProvider_CarryPawnToExit</li>
+          <li>FloatMenuOptionProvider_ExtinguishFires</li>
+          <li>FloatMenuOptionProvider_CarryToShuttle</li>
+          <li>FloatMenuOptionProvider_CarryToCryptosleepCasket</li>
+          <li>FloatMenuOptionProvider_CarryToBiosculpterPod</li>
+        </whitelistedFloatMenuProviders>
       </li>
       <!-- 體內口糧艙：供 DMS_FrogmanRationRecovery 消耗。 -->
       <li Class="DMS.CompProperties_RationMagazine">
