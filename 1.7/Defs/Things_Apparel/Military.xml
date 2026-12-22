@@ -738,6 +738,12 @@
 			<li>BasicClothing</li>
 			<li>DMS_Clothing</li>
 		</tradeTags>
+		<comps>
+			<li Class="Fortified.CompProperties_Paintable">
+				<!-- 塗裝時的起始顏色；沒上色時維持材料色與染色 -->
+				<defaultColor>(115, 115, 115)</defaultColor>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<!-- 夜視儀 -->

@@ -900,9 +900,11 @@
 			<li>NoSwitch</li>
 			<li>DMS_MechWeaponUltraHeavy</li>
 		</weaponTags>
-		<uiIconScale>0.45</uiIconScale>
+		<!-- 塗裝用貼圖的塗裝區是提亮過的，圖示改用原圖；指定 uiIconPath 後不再乘上 drawSize，所以是 0.45 x 5 -->
+		<uiIconPath>Things/Weapons/DMS_DawnBladeM</uiIconPath>
+		<uiIconScale>2.25</uiIconScale>
 		<graphicData>
-			<texPath>Things/Weapons/DMS_DawnBladeM</texPath>
+			<texPath>Things/Weapons/DMS_DawnBladeM_Paintable</texPath>
 			<drawSize>5</drawSize>
 		</graphicData>
 		<statBases>
@@ -938,6 +940,10 @@
 			</li>
 			<li Class="CompProperties_Forbiddable" />
 			<li Class="CompProperties_Styleable" />
+			<li Class="Fortified.CompProperties_Paintable">
+				<!-- 這個顏色乘上塗裝用貼圖等於原圖，必須與貼圖一起更換 -->
+				<defaultColor>(111, 111, 111)</defaultColor>
+			</li>
 		</comps>
 		<verbs>
 			<li>

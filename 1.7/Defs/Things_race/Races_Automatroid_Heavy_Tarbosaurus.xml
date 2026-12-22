@@ -81,6 +81,7 @@
         </drawData>
         <turretRotationFollowPawn>true</turretRotationFollowPawn>
         <rotationSmoothTime>0.12</rotationSmoothTime>
+        <inheritCarrierPaint>true</inheritCarrierPaint>
       </li>
       <li Class="Fortified.CompPropertiesMultipleTurretGun">
         <subTurrets>

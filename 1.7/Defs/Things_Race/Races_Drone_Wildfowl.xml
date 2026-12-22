@@ -11,6 +11,9 @@
           <treeDef>Despawned</treeDef>
         </li>
 
+        <!-- 登上／離開逆重船（同原版 MechConstant）；缺了這個節點起飛儀式會永遠等這台無人機上船。 -->
+        <li Class="JobGiver_BoardOrLeaveGravship" />
+
         <li Class="ThinkNode_ConditionalCanDoConstantThinkTreeJobNow">
           <subNodes>
             <li Class="ThinkNode_ConditionalDoingJob">
