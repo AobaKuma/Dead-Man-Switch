@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- CE 把原版迫擊砲彈移出 MortarShells，原版類別只剩干擾煙霧彈，補給合約因此無法用 CE 砲彈交付。
+	     改列 60／81／120mm 三個類別，每份合約只要求其中一種口徑。
+	     CE moves mortar shells out of MortarShells, so list its 60/81/120mm categories instead; each contract asks for one caliber. -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/QuestScriptDef[defName="DMS_SupplyChain"]/root/categoryPool/li[category="MortarShells"]</xpath>
+		<value>
+			<li>
+				<category>Ammo60mmMortarShells</category>
+			</li>
+			<li>
+				<category>Ammo81mmMortarShells</category>
+			</li>
+			<li>
+				<category>Ammo120mmMortarShells</category>
+			</li>
+		</value>
+	</Operation>
+</Patch>
