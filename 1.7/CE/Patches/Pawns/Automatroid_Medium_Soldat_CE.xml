@@ -73,6 +73,22 @@
 				</value>
 			</li>
 
+			<li Class="PatchOperationAddModExtension">
+				<xpath>
+					Defs/ThingDef[
+					defName="DMS_Mech_Soldat" or
+					defName="DMS_Mech_Sergeant" or
+					defName="DMS_Mech_Grenadier" or
+					defName="DMS_Mech_Kanonier"
+					]
+				</xpath>
+				<value>
+					<li Class="CombatExtended.RacePropertiesExtensionCE">
+						<bodyShape>Humanoid</bodyShape>
+					</li>
+				</value>
+			</li>
+
 			<!-- ======Soldat======-->
 			<li Class="PatchOperationAdd">
 				<xpath>Defs/ThingDef[@Name="BaseMechRace_Soldat"]/statBases</xpath>
