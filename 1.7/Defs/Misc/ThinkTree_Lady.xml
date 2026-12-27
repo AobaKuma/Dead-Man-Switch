@@ -85,6 +85,7 @@
                   <subNodes>
                     <li Class="JobGiver_SeekAllowedArea" />
                     <li Class="DMS.JobGiver_RestockRations" /><!-- 蛙人等有口糧艙的機兵自行補貨；其他機兵直接略過 -->
+                    <li Class="JobGiver_Reload" /><!-- 穿戴的可裝填裝備（單兵發射具等）沒滿時自行裝填，與殖民者相同 -->
                     <li Class="JobGiver_GetEnergy_Charger" />
                     <li Class="JobGiver_Work">
                       <emergency>true</emergency>
@@ -122,6 +123,7 @@
                   <subNodes>
                     <li Class="JobGiver_SeekAllowedArea" />
                     <li Class="DMS.JobGiver_RestockRations" /><!-- 蛙人等有口糧艙的機兵自行補貨；其他機兵直接略過 -->
+                    <li Class="JobGiver_Reload" /><!-- 穿戴的可裝填裝備（單兵發射具等）沒滿時自行裝填，與殖民者相同 -->
                     <li Class="JobGiver_GetEnergy_Charger" />
                     <li Class="JobGiver_GetEnergy_SelfShutdown">
                       <forced>true</forced>
