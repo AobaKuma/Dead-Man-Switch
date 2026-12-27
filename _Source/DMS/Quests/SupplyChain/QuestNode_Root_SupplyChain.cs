@@ -38,8 +38,10 @@ namespace DMS
         public float rewardGrowthPerStage = 1.1f;     // 每階段額外報酬加成(數量成長之外的溢價)
         // 實際交付市值的計價上限 = 合約估值 × factor,避免用高價品灌報酬
         public float rewardValueCapFactor = 1.5f;
-        // 每階段要求數量的載重上限 = 補給艙載重 × fraction ÷ 類別中位單重
+        // 每期要求數量的載重上限 = 補給艙載重 × fraction ÷ 類別偏重單重(HeavyUnitMass)
         public float massCapacityUseFraction = 0.9f;
+        // 超重的階段會拆成多期交付;拆期後的總期數上限
+        public int maxStagesAfterSplit = 8;
         // 完成獎勵:全部階段完成時,按合約貨物總市值 × factor 給予原版式獎勵選項
         public float completionBonusFactor = 0.4f;
         public FactionDef giverFactionDef;            // 好感度獎勵選項的發包陣營(可空)
@@ -62,12 +64,16 @@ namespace DMS
         }
 
         /// <summary>類別內可交易物品的中位市值(對奢侈品離群值穩健)。無有效物品時回傳 0。</summary>
-        public static float MedianUnitValue(ThingCategoryDef cat) => MedianStat(cat, StatDefOf.MarketValue);
+        public static float MedianUnitValue(ThingCategoryDef cat) => StatPercentile(cat, StatDefOf.MarketValue, 0.5f);
 
-        /// <summary>類別內可交易物品的中位單重(kg)。無有效物品時回傳 0。</summary>
-        public static float MedianUnitMass(ThingCategoryDef cat) => MedianStat(cat, StatDefOf.Mass);
+        /// <summary>
+        /// 類別內可交易物品的偏重單重(kg,第 90 百分位)。無有效物品時回傳 0。
+        /// 用中位數會低估:花崗岩磚 1.25kg、石磚中位 1.1kg,照中位數要求的數量整艙都裝不下。
+        /// 不取最大值則是避免單一極重物品把上限壓得過低。
+        /// </summary>
+        public static float HeavyUnitMass(ThingCategoryDef cat) => StatPercentile(cat, StatDefOf.Mass, 0.9f);
 
-        private static float MedianStat(ThingCategoryDef cat, StatDef stat)
+        private static float StatPercentile(ThingCategoryDef cat, StatDef stat, float percentile)
         {
             if (cat == null) return 0f;
             List<float> vals = new List<float>();
@@ -79,7 +85,7 @@ namespace DMS
             }
             if (vals.Count == 0) return 0f;
             vals.Sort();
-            return vals[vals.Count / 2];
+            return vals[UnityEngine.Mathf.CeilToInt((vals.Count - 1) * percentile)];
         }
 
         /// <summary>
@@ -113,6 +119,38 @@ namespace DMS
             return pod?.GetCompProperties<CompProperties_Transporter>()?.massCapacity ?? 0f;
         }
 
+        /// <summary>單期數量上限:以偏重單重估算仍裝得進補給艙的數量;算不出來時不設限。</summary>
+        public int MaxCountPerStage(ThingCategoryDef cat)
+        {
+            float unitMass = HeavyUnitMass(cat);
+            float massCap = PodMassCapacity();
+            if (unitMass <= 0f || massCap <= 0f) return int.MaxValue;
+            return UnityEngine.Mathf.Max(1,
+                UnityEngine.Mathf.FloorToInt(massCap * massCapacityUseFraction / unitMass));
+        }
+
+        /// <summary>
+        /// 排定每一期的數量與所屬階段:階段數量照成長率增加,超過單期上限的階段平均拆成多期。
+        /// 同一階段拆出的各期共用該階段的報酬加成與期限。總期數達到 maxStages 就截止。
+        /// </summary>
+        public static void PlanStages(int baseCount, float growth, int plannedStages, int maxCount, int maxStages,
+            List<int> counts, List<int> tiers)
+        {
+            for (int tier = 0; tier < plannedStages; tier++)
+            {
+                int remaining = QuestPart_SupplyChainGenerator.StageCount(baseCount, growth, tier, int.MaxValue);
+                int parts = (remaining - 1) / maxCount + 1;
+                for (; parts > 0; parts--)
+                {
+                    if (counts.Count >= maxStages) return;
+                    int count = (remaining - 1) / parts + 1;
+                    counts.Add(count);
+                    tiers.Add(tier);
+                    remaining -= count;
+                }
+            }
+        }
+
         protected override void RunInt()
         {
             Slate slate = QuestGen.slate;
@@ -141,8 +179,8 @@ namespace DMS
                 UnityEngine.Mathf.RoundToInt(pointsToChallengeRatingCurve?.Evaluate(points) ?? 1f), 1, 3);
             quest.challengeRating = challengeRating;
 
-            // 階段數:點數曲線 + 隨機擾動
-            int totalStages = UnityEngine.Mathf.Clamp(
+            // 階段數:點數曲線 + 隨機擾動(超重拆期前)
+            int plannedStages = UnityEngine.Mathf.Clamp(
                 UnityEngine.Mathf.RoundToInt(pointsToStagesCurve?.Evaluate(points) ?? 3f)
                     + stagesJitter.RandomInRange,
                 stagesClamp.min, stagesClamp.max);
@@ -151,32 +189,25 @@ namespace DMS
                 : points * 2f;
             float unitValue = MedianUnitValue(pick.category);
 
-            // 單階段數量上限:別讓後期階段超過補給艙載重(依類別中位單重估算)
-            int maxCountPerStage = int.MaxValue;
-            float unitMass = MedianUnitMass(pick.category);
-            float massCap = PodMassCapacity();
-            if (unitMass > 0f && massCap > 0f)
-                maxCountPerStage = UnityEngine.Mathf.Max(1,
-                    UnityEngine.Mathf.FloorToInt(massCap * massCapacityUseFraction / unitMass));
+            int baseCount = UnityEngine.Mathf.Max(1,
+                UnityEngine.Mathf.RoundToInt(requestValue / unitValue * pick.countFactor));
 
-            int baseCount = UnityEngine.Mathf.Clamp(
-                UnityEngine.Mathf.RoundToInt(requestValue / unitValue * pick.countFactor), 1, maxCountPerStage);
+            // 超過補給艙載重的階段拆成多期
+            List<int> stageCounts = new List<int>();
+            List<int> stageTiers = new List<int>();
+            PlanStages(baseCount, countGrowthPerStage, plannedStages, MaxCountPerStage(pick.category),
+                UnityEngine.Mathf.Max(plannedStages, maxStagesAfterSplit), stageCounts, stageTiers);
+            int totalStages = stageCounts.Count;
 
             slate.Set("category", pick.category);
             slate.Set("categoryLabel", pick.category.label);
             slate.Set("totalStages", totalStages);
-            slate.Set("firstCount", baseCount);
+            slate.Set("firstCount", stageCounts[0]);
             slate.Set("deadlineDays", stageDeadlineDays);
 
             // 全部階段的大約需求總量(取概數供文本使用)與合約貨物總市值
-            int approxTotalCount = 0;
-            float totalCargoValue = 0f;
-            for (int s = 0; s < totalStages; s++)
-            {
-                int stageCount = QuestPart_SupplyChainGenerator.StageCount(baseCount, countGrowthPerStage, s, maxCountPerStage);
-                approxTotalCount += stageCount;
-                totalCargoValue += stageCount * unitValue;
-            }
+            int approxTotalCount = stageCounts.Sum();
+            float totalCargoValue = approxTotalCount * unitValue;
             if (approxTotalCount >= 100)
                 approxTotalCount = approxTotalCount / 10 * 10;
             else if (approxTotalCount >= 20)
@@ -222,9 +253,8 @@ namespace DMS
                 category = pick.category,
                 subquestDef = subquestDef,
                 totalStages = totalStages,
-                baseCount = baseCount,
-                countGrowth = countGrowthPerStage,
-                maxCountPerStage = maxCountPerStage,
+                stageCounts = stageCounts,
+                stageTiers = stageTiers,
                 unitValue = unitValue,
                 rewardMarkup = rewardMarkup,
                 rewardGrowth = rewardGrowthPerStage,

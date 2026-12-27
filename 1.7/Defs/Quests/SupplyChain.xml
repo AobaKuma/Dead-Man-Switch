@@ -324,8 +324,10 @@
       <rewardMarkup>1.35</rewardMarkup>
       <rewardGrowthPerStage>1.1</rewardGrowthPerStage>
       <rewardValueCapFactor>1.5</rewardValueCapFactor>
-      <!-- 單階段要求數量上限 = 補給艙載重 × fraction ÷ 類別中位單重 -->
+      <!-- 單期要求數量上限 = 補給艙載重 × fraction ÷ 類別偏重單重 (第 90 百分位);
+           超過上限的階段平均拆成多期,總期數最多 maxStagesAfterSplit -->
       <massCapacityUseFraction>0.9</massCapacityUseFraction>
+      <maxStagesAfterSplit>8</maxStagesAfterSplit>
       <!-- 完成獎勵 = 合約貨物總市值 × factor,以原版獎勵選項(物資/好感度)呈現 -->
       <completionBonusFactor>0.4</completionBonusFactor>
       <giverFactionDef>DMS_Army</giverFactionDef>

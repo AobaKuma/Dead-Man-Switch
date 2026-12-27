@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using RimWorld.Planet;
 using RimWorld.QuestGen;
@@ -24,9 +25,12 @@ namespace DMS
         public int challengeRating = 1;
 
         public int totalStages;
+        public List<int> stageCounts;  // 每期要求數量(超重階段已拆期)
+        public List<int> stageTiers;   // 每期所屬階段(0-based),決定報酬加成與期限
+        // 以下三項只供拆期功能之前建立的舊合約讀檔使用(stageCounts 為 null)
         public int baseCount;
         public float countGrowth;
-        public int maxCountPerStage = int.MaxValue; // 載重推得的單階段數量上限
+        public int maxCountPerStage = int.MaxValue;
         public float unitValue;      // 類別中位單價(由 node 於生成時計算)
         public float rewardMarkup;   // 報酬 = 實際交付市值 × markup
         public float rewardGrowth;   // 每階段額外報酬加成
@@ -48,7 +52,7 @@ namespace DMS
         private bool started;
         private int nextStageTick = -1;   // 下一階段的排程 tick(-1 = 無排程)
 
-        /// <summary>第 stage 期(0-based)的要求數量:基數 × 成長率^stage,夾在載重上限內。</summary>
+        /// <summary>第 stage 階段(0-based)的要求數量:基數 × 成長率^stage,夾在 maxCount 內。</summary>
         public static int StageCount(int baseCount, float growth, int stage, int maxCount)
         {
             int n = Mathf.RoundToInt(baseCount * Mathf.Pow(growth, stage));
@@ -135,12 +139,25 @@ namespace DMS
                 return;
             }
 
-            int count = StageCount(baseCount, countGrowth, currentStage, maxCountPerStage);
+            int count;
+            int tier;
+            if (stageCounts != null)
+            {
+                count = stageCounts[currentStage];
+                tier = stageTiers[currentStage];
+            }
+            else
+            {
+                // 舊合約:期數不變,但存檔裡的上限可能裝不下,改用重新估算的上限
+                int podLimit = (quest.root?.root as QuestNode_Root_SupplyChain)?.MaxCountPerStage(category) ?? int.MaxValue;
+                count = StageCount(baseCount, countGrowth, currentStage, Mathf.Min(maxCountPerStage, podLimit));
+                tier = currentStage;
+            }
             // 報酬按實際交付市值 × rewardFactor 計價(上限 = 合約估值 × cap);
             // rewardValue 為合約估值,供訊號未帶實際市值時退回使用
-            float rewardFactor = rewardMarkup * Mathf.Pow(rewardGrowth, currentStage);
+            float rewardFactor = rewardMarkup * Mathf.Pow(rewardGrowth, tier);
             float contractValue = count * unitValue;
-            float deadline = stageDeadlineDays + deadlineDaysPerStage * currentStage;
+            float deadline = stageDeadlineDays + deadlineDaysPerStage * tier;
 
             activeStageSuccessSignal = $"Quest{quest.id}.Stage{currentStage}Success";
             activeStageFailSignal = $"Quest{quest.id}.Stage{currentStage}Fail";
@@ -195,6 +212,8 @@ namespace DMS
             Scribe_References.Look(ref destination, "destination");
             Scribe_References.Look(ref destinationFaction, "destinationFaction");
             Scribe_Values.Look(ref totalStages, "totalStages");
+            Scribe_Collections.Look(ref stageCounts, "stageCounts", LookMode.Value);
+            Scribe_Collections.Look(ref stageTiers, "stageTiers", LookMode.Value);
             Scribe_Values.Look(ref baseCount, "baseCount");
             Scribe_Values.Look(ref countGrowth, "countGrowth");
             Scribe_Values.Look(ref maxCountPerStage, "maxCountPerStage", int.MaxValue);
