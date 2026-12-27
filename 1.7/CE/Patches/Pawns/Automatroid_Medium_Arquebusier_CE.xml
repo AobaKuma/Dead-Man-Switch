@@ -50,7 +50,7 @@
 
 			<li Class="PatchOperationAddModExtension">
 				<xpath>
-					Defs/PawnKindDef[
+					Defs/ThingDef[
 					defName="DMS_Mech_Arquebusier" or
 					defName="DMS_Mech_Jaeger" or
 					defName="DMS_Mech_Pioneer" or
