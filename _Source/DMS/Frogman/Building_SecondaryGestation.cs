@@ -29,6 +29,12 @@ namespace DMS
         /// <summary>落成時是否直接歸玩家所有（要能被卸除搬運就需要）。</summary>
         public bool claimByPlayerOnSpawn = true;
 
+        /// <summary>舊存檔的發育體沒有記錄產物，讀檔時補上這個。</summary>
+        public PawnKindDef legacyProductKind;
+
+        /// <summary>舊存檔的發育體沒有記錄總時長，讀檔時補上這個。</summary>
+        public int legacyGestationTicks = 300000;
+
         [MustTranslate] public string completedLetterLabel;
         [MustTranslate] public string completedLetterText;
     }
@@ -117,6 +123,27 @@ namespace DMS
             Scribe_Values.Look(ref gestationTicksLeft, "DMS_secondaryGestationTicksLeft", -1);
             Scribe_Values.Look(ref gestationTicks, "DMS_secondaryGestationTicks", -1);
             Scribe_Defs.Look(ref productKind, "DMS_secondaryGestationProductKind");
+
+            if (Scribe.mode == LoadSaveMode.LoadingVars && gestationTicks <= 0)
+            {
+                LoadLegacyProgress();
+            }
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && productKind == null)
+            {
+                productKind = Ext?.legacyProductKind;
+            }
+        }
+
+        /// <summary>舊版存的是絕對完成時點，換算成剩餘 tick。TickManager 比地圖先讀，這裡已可取用。</summary>
+        private void LoadLegacyProgress()
+        {
+            int finishTick = -1;
+            Scribe_Values.Look(ref finishTick, "DMS_secondaryGestationFinishTick", -1);
+
+            gestationTicks = Ext?.legacyGestationTicks ?? 300000;
+            gestationTicksLeft = finishTick < 0
+                ? gestationTicks
+                : Mathf.Clamp(finishTick - Find.TickManager.TicksGame, 0, gestationTicks);
         }
 
         protected override void Tick()

@@ -71,6 +71,7 @@
         <randomPositionJitter>0.06</randomPositionJitter>
         <visualGrowthSteps>24</visualGrowthSteps>
         <claimByPlayerOnSpawn>true</claimByPlayerOnSpawn>
+        <legacyProductKind>DMS_Mech_Frogman</legacyProductKind>
         <completedLetterLabel>Frogman formed</completedLetterLabel>
         <completedLetterText>The gestation pod has opened. The XM132 Frogman inside has reached its adult form, sealed and intact, and is holding in dormancy inside its capsule.\n\nA mechanitor must take control of it before it will respond.</completedLetterText>
       </li>
@@ -126,6 +127,30 @@
           <li>DMS_Gene_FrogmanGestation</li>
         </fixedGenes>
         <geneSetName>XM132 development sequence</geneSetName>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 舊版發育完成後的休眠艙。現在發育體會直接產出蛙人，這個 Def 只為既有存檔保留，不要刪除。 -->
+  <ThingDef ParentName="FFF_MechCapsule_Small">
+    <defName>DMS_MechCapsule_Frogman</defName>
+    <label>dormant frogman</label>
+    <description>A newly matured XM132 Frogman, still folded inside the capsule it developed in. The organism is complete and sealed, but has never received a control signal. A mechanitor can take control of it. Anyone else can only break the capsule open and scrap what is inside.</description>
+    <!-- 封存技術（導向胚胎發育）：不進貿易池 -->
+    <tradeability>None</tradeability>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Mass>60</Mass>
+    </statBases>
+    <modExtensions>
+      <li Class="Fortified.ModExtension_MechCapsule">
+        <spawnChance>1</spawnChance>
+        <weaponChance>0</weaponChance>
+        <!-- PawnGenOption 使用自訂載入器：節點名＝PawnKindDef，內容＝權重。
+             PawnGenOption loads as <PawnKindDefName>weight</PawnKindDefName>. -->
+        <possibleGeneratePawn>
+          <DMS_Mech_Frogman>1</DMS_Mech_Frogman>
+        </possibleGeneratePawn>
       </li>
     </modExtensions>
   </ThingDef>
