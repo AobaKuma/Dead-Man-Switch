@@ -90,6 +90,12 @@
       <li Class="Fortified.MechWeaponExtension">
         <EnableWeaponFilter>true</EnableWeaponFilter>
         <UsableWeaponTags>
+          <li>A_MG_GrenadeLauncher</li>
+          <li>A_SR_GrenadeLauncher</li>
+          <li>H_Gatling20mm</li>
+          <li>V_Gatling556mm</li>
+          <li>USAC_HRR</li>
+          <li>DMS_Gun_Recoilless</li>
           <li>DMS_DragoonGun</li>                                                      <!--與機動龍騎兵共用 / shared with the mobile dragoon-->
           <li>DMS_Dragoon_SG</li>                                                      <!--龍騎兵霰彈槍（MobileDragoon 才有）/ dragoon shotgun, MobileDragoon only-->
           <li>DMS_MechWeaponHeavy</li>
