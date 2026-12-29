@@ -120,6 +120,7 @@
       <li Class="Fortified.MechWeaponExtension">
         <EnableWeaponFilter>true</EnableWeaponFilter>
         <UsableWeaponTags>
+          <li>USAC_HRR</li>
           <li>DMS_MechWeaponTransHeavy</li>
           <li MayRequire="vanillaexpanded.vwehw">HeavyGun</li><!--重型武器拓展-->
           <li>A_MG_GrenadeLauncher</li>
@@ -395,6 +396,9 @@
       <li Class="Fortified.MechWeaponExtension">
         <EnableWeaponFilter>true</EnableWeaponFilter>
         <UsableWeaponTags>
+          <li>USAC_HRR</li>
+          <li>A_SR_GrenadeLauncher</li>
+          <li>DMS_Gun_Recoilless</li>
           <li>DMS_MechWeaponTransHeavy</li>
           <li MayRequire="vanillaexpanded.vwehw">HeavyGun</li><!--重型武器拓展-->
           <li>A_MG_GrenadeLauncher</li>
