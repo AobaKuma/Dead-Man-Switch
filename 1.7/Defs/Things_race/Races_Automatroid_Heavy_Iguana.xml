@@ -127,6 +127,7 @@
           <li>A_SR_GrenadeLauncher</li>
           <li>DMS_MechWeaponHeavy</li>
           <li>H_Gatling20mm</li>
+          <li>H_Gatling127mm</li>
           <li>V_Gatling556mm</li>
           <li>DMS_Gun_Recoilless</li>
         </UsableWeaponTags>
@@ -404,6 +405,7 @@
           <li>A_MG_GrenadeLauncher</li>
           <li>DMS_MechWeaponHeavy</li>
           <li>H_Gatling20mm</li>
+          <li>H_Gatling127mm</li>
           <li>V_Gatling556mm</li>
         </UsableWeaponTags>
         <EnableTechLevelFilter>true</EnableTechLevelFilter>
