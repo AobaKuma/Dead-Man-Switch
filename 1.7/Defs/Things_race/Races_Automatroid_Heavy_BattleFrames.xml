@@ -48,6 +48,10 @@
           <li>A_MG_Heavy</li>
           <li>A_SuppressWeapon</li>
           <li>ShortShots</li>
+          <li>H_Gatling127mm</li>
+          <li>V_Gatling556mm</li>
+          <li>A_SR_GrenadeLauncher</li>
+          <li>A_MG_GrenadeLauncher</li>
         </UsableWeaponTags>
         <EnableTechLevelFilter>true</EnableTechLevelFilter>
         <UsableTechLevels>
